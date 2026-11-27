@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- htmlaunch:enhanced:v2 -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22hsl(317%2C72%25%2C58%25)%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22hsl(347%2C72%25%2C44%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-sans-serif%2Csystem-ui%2C-apple-system%2CSegoe%20UI%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3EI%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#14597b">
+<meta name="description" content="India Map Quest — Interactive Geography Game | deployed with HTMLaunch">
+<link rel="canonical" href="https://Macthesmalwa.github.io/india-map-quest-interactive-geography-ga/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="India Map Quest — Interactive Geography Game">
+<meta property="og:title" content="India Map Quest — Interactive Geography Game">
+<meta property="og:description" content="India Map Quest — Interactive Geography Game | deployed with HTMLaunch">
+<meta property="og:url" content="https://Macthesmalwa.github.io/india-map-quest-interactive-geography-ga/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Findia-map-quest-interactive-geography-ga%2F?w=1200&h=630">
+<meta property="og:image:alt" content="India Map Quest — Interactive Geography Game">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="India Map Quest — Interactive Geography Game">
+<meta name="twitter:description" content="India Map Quest — Interactive Geography Game | deployed with HTMLaunch">
+<meta name="twitter:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Findia-map-quest-interactive-geography-ga%2F?w=1200&h=630">
+<meta name="twitter:image:alt" content="India Map Quest — Interactive Geography Game">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Map Quest — Interactive Geography Game</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
+
+  :root {
+    --bg-1: #0f172a;
+    --bg-2: #1e1b4b;
+    --panel: #1e293b;
+    --accent: #38bdf8;
+    --gold: #facc15;
+    --green: #22c55e;
+    --red: #ef4444;
+    --pink: #ec4899;
+    --purple: #a855f7;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  body {
+    font-family: 'Fredoka', 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, var(--bg-2), var(--bg-1));
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 980px;
+    background: var(--panel);
+    border: 4px solid var(--accent);
+    border-radius: 26px;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 25px rgba(56, 189, 248, 0.25);
+  }
+
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .hud-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    background: #0f172a;
+    border: 2px solid #475569;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pill.score { border-color: var(--gold); color: var(--gold); }
+  .pill.streak { border-color: #fb923c; color: #fb923c; }
+  .pill.round { border-color: var(--accent); color: var(--accent); }
+
+  .sound-toggle {
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  .sound-toggle:hover { transform: scale(1.05); }
+
+  .progress-track {
+    width: 100%;
+    height: 14px;
+    background: #0f172a;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 2px solid #334155;
+    margin-bottom: 18px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #a855f7, #facc15);
+    transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadePop 0.35s ease; }
+
+  @keyframes fadePop {
+    0% { opacity: 0; transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  .start-screen {
+    text-align: center;
+    padding: 20px 10px;
+  }
+
+  .globe-icon {
+    font-size: 4.8rem;
+    display: inline-block;
+    animation: float 2.2s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  h1 {
+    font-size: 2.3rem;
+    color: var(--gold);
+    text-shadow: 0 4px 0 #b45309;
+    margin: 8px 0;
+  }
+
+  .intro-text {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 650px;
+    margin: 0 auto 22px;
+    line-height: 1.5;
+  }
+
+  .topic-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 26px;
+  }
+
+  .chip {
+    background: #0f172a;
+    border: 2px solid #38bdf8;
+    padding: 6px 13px;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #e0f2fe;
+  }
+
+  .btn-start {
+    background: linear-gradient(180deg, #4ade80, #16a34a);
+    color: #052e16;
+    border: none;
+    border-bottom: 6px solid #14532d;
+    padding: 15px 38px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-family: inherit;
+    border-radius: 22px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(34, 197, 94, 0.35);
+    transition: transform 0.15s;
+  }
+
+  .btn-start:hover { transform: translateY(-3px); }
+  .btn-start:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+  .play-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  @media (max-width: 780px) {
+    .play-layout { grid-template-columns: 1fr; }
+    h1 { font-size: 1.85rem; }
+  }
+
+  .map-stage {
+    background: linear-gradient(180deg, #0c4a6e 0%, #0f172a 100%);
+    border: 3px solid #38bdf8;
+    border-radius: 22px;
+    padding: 12px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .map-hint {
+    font-size: 0.9rem;
+    color: #bae6fd;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  svg#india-map {
+    width: 100%;
+    max-width: 410px;
+    height: auto;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
+  }
+
+  .pin-group {
+    cursor: pointer;
+  }
+
+  .pin-group:hover .pin-circle {
+    stroke: #ffffff;
+    stroke-width: 3;
+  }
+
+  .pin-circle {
+    transition: stroke-width 0.15s ease, fill 0.2s ease;
+  }
+
+  .pin-label {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    fill: #0f172a;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+  }
+
+  @keyframes pulseRadius {
+    0% { r: 12; opacity: 0.95; }
+    100% { r: 24; opacity: 0; }
+  }
+
+  .pulse-ring {
+    fill: none;
+    stroke: #facc15;
+    stroke-width: 3;
+    animation: pulseRadius 1.5s infinite;
+    pointer-events: none;
+  }
+
+  .quest-panel {
+    background: #0f172a;
+    border: 3px solid #334155;
+    border-radius: 22px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .set-badge {
+    align-self: flex-start;
+    background: linear-gradient(90deg, #ec4899, #8b5cf6);
+    color: #ffffff;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+
+  .target-title {
+    font-size: 1.5rem;
+    color: var(--gold);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .clue-box {
+    background: #1e293b;
+    border-left: 4px solid var(--accent);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 1rem;
+    color: #e2e8f0;
+    line-height: 1.45;
+  }
+
+  .quick-choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .choice-btn {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 2px solid #475569;
+    border-radius: 12px;
+    padding: 10px 8px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: #283548;
+  }
+
+  .choice-btn.correct {
+    background: var(--green) !important;
+    border-color: #bbf7d0 !important;
+    color: #052e16 !important;
+  }
+
+  .choice-btn.wrong {
+    background: var(--red) !important;
+    border-color: #fecaca !important;
+    color: #ffffff !important;
+  }
+
+  .feedback-card {
+    display: none;
+    padding: 14px;
+    border-radius: 14px;
+    animation: fadePop 0.3s ease;
+  }
+
+  .feedback-card.show { display: block; }
+  .feedback-card.ok {
+    background: rgba(34, 197, 94, 0.18);
+    border: 2px solid var(--green);
+  }
+  .feedback-card.err {
+    background: rgba(250, 204, 21, 0.16);
+    border: 2px solid var(--gold);
+  }
+
+  .compliment-heading {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .feedback-card.ok .compliment-heading { color: #4ade80; }
+  .feedback-card.err .compliment-heading { color: #fde047; }
+
+  .fact-text {
+    font-size: 0.96rem;
+    color: #f1f5f9;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .btn-next {
+    width: 100%;
+    background: linear-gradient(180deg, #38bdf8, #0284c7);
+    color: #082f49;
+    border: none;
+    border-bottom: 4px solid #0369a1;
+    padding: 11px;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 14px;
+    cursor: pointer;
+  }
+
+  .btn-next:hover { filter: brightness(1.08); }
+
+  .end-screen {
+    text-align: center;
+    padding: 20px 10px;
+  }
+
+  .trophy-big {
+    font-size: 5.5rem;
+    display: inline-block;
+    animation: float 1.8s infinite;
+  }
+
+  .final-banner {
+    background: #0f172a;
+    border: 3px dashed var(--gold);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 18px auto;
+    max-width: 580px;
+  }
+
+  #confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="app-shell">
+  <div class="hud">
+    <div class="hud-group">
+      <div class="pill score">⭐ Stars: <span id="score-num">0</span></div>
+      <div class="pill streak">🔥 Streak: <span id="streak-num">0</span></div>
+      <div class="pill round">📍 <span id="q-counter">1 / 12</span></div>
+    </div>
+    <button type="button" class="sound-toggle" id="sound-btn" onclick="toggleSound()">🔊 Sound: ON</button>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div class="screen active start-screen" id="start-screen">
+    <div class="globe-icon">🗺️🇮🇳🧭</div>
+    <h1>India Map Quest!</h1>
+    <p class="intro-text">
+      Explore physical features, coasts, rivers, latitudes, and landmarks on the Map of India! Tap the glowing pins on the map (or choose the matching pin button) to earn stars and compliments.
+    </p>
+    <div class="topic-chips">
+      <span class="chip">🧭 Indian Standard Meridian</span>
+      <span class="chip">☀️ Tropic of Cancer</span>
+      <span class="chip">🏔️ Western &amp; Eastern Ghats</span>
+      <span class="chip">🌾 Indo-Gangetic Plain</span>
+      <span class="chip">⛰️ Malwa Plateau &amp; Rajmahal Hills</span>
+      <span class="chip">🌊 Canara Coast &amp; Himalayan River</span>
+      <span class="chip">🏝️ Indira Point</span>
+      <span class="chip">🏛️ Shimla (Himachal Pradesh)</span>
+    </div>
+    <button type="button" class="btn-start" onclick="startGame()">Start Map Adventure 🚀</button>
+  </div>
+
+  <!-- PLAY SCREEN -->
+  <div class="screen" id="play-screen">
+    <div class="play-layout">
+      <div class="map-stage">
+        <div class="map-hint">👆 Tap the matching pin on the India Map!</div>
+        <svg id="india-map" viewBox="0 0 420 470" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="landGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde68a"/>
+              <stop offset="50%" stop-color="#86efac"/>
+              <stop offset="100%" stop-color="#67e8f9"/>
+            </linearGradient>
+          </defs>
+
+          <line x1="0" y1="225" x2="420" y2="225" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6,6" opacity="0.55"/>
+          <text x="12" y="218" fill="#7dd3fc" font-size="10" font-weight="700">23°30'N (Tropic of Cancer)</text>
+
+          <line x1="205" y1="10" x2="205" y2="450" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="6,6" opacity="0.6"/>
+          <text x="210" y="24" fill="#f9a8d4" font-size="10" font-weight="700">82°30'E (IST Meridian)</text>
+
+          <path d="M135,32 L162,25 L182,42 L175,65 L192,85 L185,108 L215,125 L268,142 L292,138 L305,125 L335,115 L362,125 L350,148 L338,165 L322,192 L310,185 L305,162 L285,162 L272,185 L258,215 L235,248 L208,278 L182,315 L162,368 L146,412 L134,405 L118,358 L104,298 L95,252 L65,245 L48,225 L68,205 L56,192 L82,175 L96,142 L118,118 L122,88 L112,62 Z"
+                fill="url(#landGrad)" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+
+          <ellipse cx="322" cy="340" rx="4" ry="14" fill="#86efac" stroke="#0f172a" stroke-width="1.5"/>
+          <ellipse cx="326" cy="372" rx="3.5" ry="11" fill="#86efac" stroke="#0f172a" stroke-width="1.5"/>
+          <circle cx="330" cy="402" r="4.5" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/>
+
+          <circle cx="88" cy="375" r="3" fill="#86efac"/>
+          <circle cx="82" cy="388" r="3" fill="#86efac"/>
+
+          <path d="M115,122 Q175,142 265,152" stroke="#16a34a" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.45"/>
+          <path d="M158,96 Q195,135 268,166" stroke="#0284c7" stroke-width="3.5" fill="none"/>
+          <path d="M104,256 L132,385" stroke="#b45309" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.65"/>
+          <path d="M232,256 L154,385" stroke="#b45309" stroke-width="4.5" stroke-dasharray="7,5" stroke-linecap="round" fill="none" opacity="0.65"/>
+          <polygon points="122,178 164,175 158,204 118,202" fill="#f97316" opacity="0.55" stroke="#9a3412" stroke-width="1.5"/>
+
+          <g id="pins-layer"></g>
+        </svg>
+      </div>
+
+      <div class="quest-panel">
+        <div class="set-badge" id="set-badge">MAP QUEST 1</div>
+        <div class="target-title" id="target-title">Locate: Shimla</div>
+        <div class="clue-box" id="clue-box">Clue text goes here.</div>
+
+        <div style="font-size: 0.88rem; color: #94a3b8; font-weight: 600;">
+          Tap a numbered pin on the map OR select a pin button below:
+        </div>
+        <div class="quick-choices" id="quick-choices"></div>
+
+        <div class="feedback-card" id="feedback-card">
+          <div class="compliment-heading" id="compliment-heading">Awesome!</div>
+          <div class="fact-text" id="fact-text">Explanation here.</div>
+          <button type="button" class="btn-next" id="btn-next" onclick="nextTurn()">Next Location ➡️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- END SCREEN -->
+  <div class="screen end-screen" id="end-screen">
+    <div class="trophy-big">🏆</div>
+    <h1 id="end-heading">Master Map Explorer!</h1>
+    <div class="final-banner">
+      <div style="font-size: 1.8rem; font-weight: 700; color: var(--gold);" id="final-score-text">0 / 12 Stars! ⭐</div>
+      <p id="final-compliment-text" style="margin-top: 10px; font-size: 1.1rem; color: #e2e8f0; line-height: 1.5;"></p>
+    </div>
+    <button type="button" class="btn-start" onclick="startGame()">Play Again 🔄</button>
+  </div>
+</div>
+
+<script>
+  let audioCtx = null;
+  let soundOn = true;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function toggleSound() {
+    soundOn = !soundOn;
+    document.getElementById('sound-btn').textContent = soundOn ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+    if (soundOn) {
+      ensureAudio();
+      sfxClick();
+    }
+  }
+
+  function beep(freq, type, dur, delay = 0, vol = 0.22) {
+    if (!soundOn) return;
+    ensureAudio();
+    if (!audioCtx) return;
+    const t = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  }
+
+  function sfxClick() { beep(540, 'sine', 0.09, 0, 0.15); }
+  function sfxWin() {
+    beep(523.25, 'triangle', 0.16, 0, 0.25);
+    beep(659.25, 'triangle', 0.16, 0.1, 0.25);
+    beep(783.99, 'triangle', 0.16, 0.2, 0.25);
+    beep(1046.50, 'sine', 0.4, 0.3, 0.28);
+  }
+  function sfxWrong() {
+    beep(290, 'sine', 0.18, 0, 0.2);
+    beep(230, 'sine', 0.28, 0.16, 0.2);
+  }
+  function sfxFanfare() {
+    [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50].forEach((n, i) => {
+      beep(n, 'triangle', 0.32, i * 0.13, 0.26);
+    });
+  }
+
+  const praises = [
+    "🌟 Spot On, Geography Star!",
+    "🎉 Brilliant Map Reading!",
+    "🧭 Bullseye! You know India so well!",
+    "👏 Amazing! True Map Explorer!",
+    "🚀 Fantastic! Right on target!",
+    "⭐ Super Smart! Keep going!"
+  ];
+
+  const gentleHints = [
+    "💛 Nice try! Look at the highlighted pin on the map:",
+    "🧭 Almost! Here is where it is located:",
+    "🌟 Good effort! Let's check the map spot:"
+  ];
+
+  const mapPins = [
+    { id: "shimla",   num: 1,  x: 152, y: 84,  color: "#f472b6", name: "Capital of Himachal Pradesh (Shimla)" },
+    { id: "igplain",  num: 2,  x: 185, y: 138, color: "#4ade80", name: "Indo-Gangetic Plain" },
+    { id: "river",    num: 3,  x: 215, y: 148, color: "#38bdf8", name: "Himalayan River (River Ganga)" },
+    { id: "malwa",    num: 4,  x: 140, y: 190, color: "#fb923c", name: "Malwa Plateau" },
+    { id: "rajmahal", num: 5,  x: 256, y: 188, color: "#c084fc", name: "Rajmahal Hills" },
+    { id: "tropic",   num: 6,  x: 100, y: 225, color: "#facc15", name: "Tropic of Cancer (23°30'N)" },
+    { id: "meridian", num: 7,  x: 205, y: 212, color: "#f43f5e", name: "Indian Standard Meridian (82°30'E)" },
+    { id: "canara",   num: 8,  x: 106, y: 312, color: "#2dd4bf", name: "Canara Coast (Karnataka Coast)" },
+    { id: "wghats",   num: 9,  x: 122, y: 342, color: "#fbbf24", name: "Western Ghats" },
+    { id: "eghats",   num: 10, x: 196, y: 310, color: "#a3e635", name: "Eastern Ghats" },
+    { id: "indira",   num: 11, x: 330, y: 402, color: "#e879f9", name: "Indira Point (Southernmost Tip)" }
+  ];
+
+  const questions = [
+    {
+      set: "SET 1 • LAQ13",
+      target: "Indian Standard Meridian (82°30'E)",
+      targetId: "meridian",
+      clue: "Find the vertical longitude line (82°30'E) passing right through central India that sets India's standard time!",
+      fact: "The Indian Standard Meridian (82°30'E) passes through Mirzapur in Uttar Pradesh and determines Indian Standard Time (IST)."
+    },
+    {
+      set: "SET 1 • LAQ13",
+      target: "Indo-Gangetic Plain",
+      targetId: "igplain",
+      clue: "Locate the vast, fertile green northern plain lying south of the Himalayas!",
+      fact: "The Indo-Gangetic Plain is one of the world's most fertile plains, formed by the Indus, Ganga, and Brahmaputra river systems."
+    },
+    {
+      set: "SET 1 • LAQ13",
+      target: "Tropic of Cancer (23°30'N)",
+      targetId: "tropic",
+      clue: "Tap the pin on the horizontal latitude line (23°30'N) that passes across central India!",
+      fact: "The Tropic of Cancer (23°30'N) passes through 8 Indian states, from Gujarat in the west to Mizoram in the east."
+    },
+    {
+      set: "SET 1 • LAQ13",
+      target: "Malwa Plateau",
+      targetId: "malwa",
+      clue: "Locate the orange plateau region in west-central India (north of the Narmada River).",
+      fact: "The Malwa Plateau lies between the Aravalli Range and the Vindhya Range in Madhya Pradesh and southeastern Rajasthan."
+    },
+    {
+      set: "SET 1 • LAQ13",
+      target: "Eastern Ghats",
+      targetId: "eghats",
+      clue: "Find the mountain range running along India's eastern coast beside the Bay of Bengal!",
+      fact: "The Eastern Ghats run parallel to the Bay of Bengal coast and are broken by major rivers like the Godavari, Krishna, and Kaveri."
+    },
+    {
+      set: "SET 1 • LAQ13",
+      target: "Western Ghats",
+      targetId: "wghats",
+      clue: "Locate the mountain range running parallel to India's western coast along the Arabian Sea!",
+      fact: "The Western Ghats (Sahyadri) run along the western edge of the Deccan Plateau and are rich in biodiversity."
+    },
+    {
+      set: "SET 1 • LAQ13",
+      target: "Capital of Himachal Pradesh (Shimla)",
+      targetId: "shimla",
+      clue: "Look up in the northern Himalayan region to find Shimla, the capital of Himachal Pradesh!",
+      fact: "Shimla is the capital city of Himachal Pradesh, located in the foothills of the Himalayas."
+    },
+    {
+      set: "SET 1 • LAQ13",
+      target: "Indira Point",
+      targetId: "indira",
+      clue: "Look far southeast in the Bay of Bengal at the southernmost tip of the Andaman & Nicobar Islands!",
+      fact: "Indira Point, on Great Nicobar Island, is the southernmost point of India's territory."
+    },
+    {
+      set: "SET 2 • LAQ14",
+      target: "Canara Coast",
+      targetId: "canara",
+      clue: "Find the coastal stretch along Karnataka on India's western coastline!",
+      fact: "The Canara (or Kanara) Coast is the coastal stretch of Karnataka along the Arabian Sea."
+    },
+    {
+      set: "SET 2 • LAQ14",
+      target: "Rajmahal Hills",
+      targetId: "rajmahal",
+      clue: "Locate the hills at the northeastern edge of the Chota Nagpur Plateau in Jharkhand, near the Ganga bend!",
+      fact: "The Rajmahal Hills lie in Jharkhand where the River Ganga bends southward toward West Bengal."
+    },
+    {
+      set: "SET 2 • LAQ14",
+      target: "Any One Himalayan River (River Ganga)",
+      targetId: "river",
+      clue: "Tap the blue river flowing from the Himalayas across the northern plains!",
+      fact: "The Ganga (along with the Indus and Brahmaputra) is a major perennial Himalayan river."
+    },
+    {
+      set: "SET 2 • LAQ14",
+      target: "Review: Malwa Plateau",
+      targetId: "malwa",
+      clue: "Quick review! Tap the orange plateau region in west-central India!",
+      fact: "Great memory! The Malwa Plateau is known for fertile black soil and rivers like the Chambal and Betwa."
+    }
+  ];
+
+  let idx = 0;
+  let score = 0;
+  let streak = 0;
+  let locked = false;
+
+  function renderPins(highlightId = null) {
+    const layer = document.getElementById('pins-layer');
+    layer.innerHTML = '';
+
+    mapPins.forEach(pin => {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'pin-group');
+      g.onclick = () => handleGuess(pin.id);
+
+      if (highlightId === pin.id) {
+        const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        ring.setAttribute('cx', pin.x);
+        ring.setAttribute('cy', pin.y);
+        ring.setAttribute('r', 12);
+        ring.setAttribute('class', 'pulse-ring');
+        g.appendChild(ring);
+      }
+
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', pin.x);
+      c.setAttribute('cy', pin.y);
+      c.setAttribute('r', highlightId === pin.id ? 14 : 11.5);
+      c.setAttribute('fill', highlightId === pin.id ? '#22c55e' : pin.color);
+      c.setAttribute('stroke', '#0f172a');
+      c.setAttribute('stroke-width', '2.5');
+      c.setAttribute('class', 'pin-circle');
+
+      const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('x', pin.x);
+      t.setAttribute('y', pin.y);
+      t.setAttribute('class', 'pin-label');
+      t.textContent = pin.num;
+
+      g.appendChild(c);
+      g.appendChild(t);
+      layer.appendChild(g);
+    });
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function startGame() {
+    ensureAudio();
+    sfxClick();
+    idx = 0;
+    score = 0;
+    streak = 0;
+    updateHud();
+    showScreen('play-screen');
+    loadRound();
+  }
+
+  function updateHud() {
+    document.getElementById('score-num').textContent = score;
+    document.getElementById('streak-num').textContent = streak;
+    document.getElementById('q-counter').textContent = `${Math.min(idx + 1, questions.length)} / ${questions.length}`;
+    document.getElementById('progress-fill').style.width = `${(idx / questions.length) * 100}%`;
+  }
+
+  function loadRound() {
+    locked = false;
+    const q = questions[idx];
+    document.getElementById('set-badge').textContent = q.set;
+    document.getElementById('target-title').textContent = `Locate: ${q.target}`;
+    document.getElementById('clue-box').textContent = q.clue;
+
+    const fb = document.getElementById('feedback-card');
+    fb.classList.remove('show', 'ok', 'err');
+
+    renderPins(null);
+
+    const correctPin = mapPins.find(p => p.id === q.targetId);
+    const others = mapPins.filter(p => p.id !== q.targetId).sort(() => Math.random() - 0.5).slice(0, 3);
+    const options = [correctPin, ...others].sort((a, b) => a.num - b.num);
+
+    const grid = document.getElementById('quick-choices');
+    grid.innerHTML = '';
+    options.forEach(opt => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'choice-btn';
+      b.dataset.pinId = opt.id;
+      b.textContent = `Pin #${opt.num}`;
+      b.onclick = () => handleGuess(opt.id);
+      grid.appendChild(b);
+    });
+
+    updateHud();
+  }
+
+  function handleGuess(pickedId) {
+    if (locked) return;
+    locked = true;
+
+    const q = questions[idx];
+    const isRight = pickedId === q.targetId;
+    const correctPin = mapPins.find(p => p.id === q.targetId);
+
+    renderPins(q.targetId);
+
+    document.querySelectorAll('.choice-btn').forEach(btn => {
+      btn.disabled = true;
+      if (btn.dataset.pinId === q.targetId) {
+        btn.classList.add('correct');
+      } else if (btn.dataset.pinId === pickedId && !isRight) {
+        btn.classList.add('wrong');
+      }
+    });
+
+    const fb = document.getElementById('feedback-card');
+    const heading = document.getElementById('compliment-heading');
+    const fact = document.getElementById('fact-text');
+
+    if (isRight) {
+      score++;
+      streak++;
+      sfxWin();
+      burstConfetti(40);
+      heading.textContent = praises[Math.floor(Math.random() * praises.length)];
+      fb.className = 'feedback-card show ok';
+    } else {
+      streak = 0;
+      sfxWrong();
+      heading.textContent = `${gentleHints[Math.floor(Math.random() * gentleHints.length)]} Pin #${correctPin.num}`;
+      fb.className = 'feedback-card show err';
+    }
+
+    fact.textContent = q.fact;
+    document.getElementById('btn-next').textContent =
+      idx === questions.length - 1 ? 'Claim My Trophy 🏆' : 'Next Location ➡️';
+
+    updateHud();
+  }
+
+  function nextTurn() {
+    sfxClick();
+    idx++;
+    if (idx < questions.length) {
+      loadRound();
+    } else {
+      finishQuest();
+    }
+  }
+
+  function finishQuest() {
+    document.getElementById('progress-fill').style.width = '100%';
+    showScreen('end-screen');
+    sfxFanfare();
+    burstConfetti(130);
+
+    document.getElementById('final-score-text').textContent = `You earned ${score} out of ${questions.length} Stars! ⭐`;
+    const h = document.getElementById('end-heading');
+    const p = document.getElementById('final-compliment-text');
+
+    if (score >= 10) {
+      h.textContent = "👑 Grand Geography Champion!";
+      p.textContent = `Outstanding map skills! You earned ${score}/${questions.length} stars and located India's coasts, plateaus, rivers, meridian, and landmarks like a true cartographer!`;
+    } else if (score >= 7) {
+      h.textContent = "🌟 Skilled Map Navigator!";
+      p.textContent = `Great job exploring the map of India! You earned ${score}/${questions.length} stars—play one more round to hit a perfect ${questions.length}/${questions.length} score!`;
+    } else {
+      h.textContent = "🧭 Junior Map Explorer!";
+      p.textContent = `Good effort! You earned ${score}/${questions.length} stars. Now that you've seen where each landmark sits on the map, play again to earn all ${questions.length} stars!`;
+    }
+  }
+
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  let conf = [];
+
+  function fitCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', fitCanvas);
+  fitCanvas();
+
+  function burstConfetti(n) {
+    const palette = ['#facc15', '#4ade80', '#38bdf8', '#f472b6', '#a855f7', '#fb923c'];
+    for (let i = 0; i < n; i++) {
+      conf.push({
+        x: Math.random() * canvas.width,
+        y: -15,
+        s: Math.random() * 9 + 5,
+        c: palette[Math.floor(Math.random() * palette.length)],
+        vy: Math.random() * 4 + 2,
+        vx: (Math.random() - 0.5) * 4,
+        r: Math.random() * 360,
+        vr: (Math.random() - 0.5) * 10
+      });
+    }
+  }
+
+  function loopConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = conf.length - 1; i >= 0; i--) {
+      const p = conf[i];
+      p.y += p.vy;
+      p.x += p.vx;
+      p.r += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.r * Math.PI) / 180);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6);
+      ctx.restore();
+      if (p.y > canvas.height + 20) conf.splice(i, 1);
+    }
+    requestAnimationFrame(loopConfetti);
+  }
+  loopConfetti();
+</script>
+</body>
+</html>
+
